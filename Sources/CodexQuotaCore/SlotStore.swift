@@ -1,0 +1,33 @@
+import Foundation
+
+public protocol SlotStore: Sendable {
+    func load() throws -> SlotFile
+    func save(_ file: SlotFile) throws
+}
+
+public final class FileSlotStore: SlotStore, @unchecked Sendable {
+    public let fileURL: URL
+    private let fileManager: FileManager
+
+    public init(
+        fileURL: URL = FileManager.default.homeDirectoryForCurrentUser
+            .appendingPathComponent("Library/Application Support/CodexQuotaFloat/codex_slots.json"),
+        fileManager: FileManager = .default
+    ) {
+        self.fileURL = fileURL
+        self.fileManager = fileManager
+    }
+
+    public func load() throws -> SlotFile {
+        guard fileManager.fileExists(atPath: fileURL.path) else {
+            return SlotFile()
+        }
+        let data = try Data(contentsOf: fileURL)
+        return try DateCoding.jsonDecoder.decode(SlotFile.self, from: data)
+    }
+
+    public func save(_ file: SlotFile) throws {
+        let data = try DateCoding.jsonEncoder.encode(file)
+        try SafeFileWriter.write(data, to: fileURL, fileManager: fileManager)
+    }
+}
