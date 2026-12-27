@@ -16,7 +16,7 @@ if [[ "$(uname -s)" != Darwin || "$(sw_vers -productVersion | cut -d. -f1)" -lt 
 fi
 if [[ "$EUID" == 0 ]]; then echo "请以普通用户运行，无需 sudo。" >&2; exit 1; fi
 if [[ -e "$app" || -L "$app" ]]; then
-    echo "已存在 $app，未覆盖。请先退出并移走旧版，再重试。" >&2; exit 1
+    echo "已存在 ${app}，未覆盖。请先退出并移走旧版，再重试。" >&2; exit 1
 fi
 mkdir -p "$HOME/Applications"
 work=$(mktemp -d "$HOME/Applications/.codex-quota-float.XXXXXXXX")

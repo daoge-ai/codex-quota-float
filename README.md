@@ -19,7 +19,7 @@
 **终端安装**（已装 Git）：在没有同名目录的位置运行这一行。
 
 ```bash
-git clone --depth 1 --branch v1.0.0 https://github.com/daoge-ai/codex-quota-float.git && bash codex-quota-float/install.sh
+git clone --depth 1 https://github.com/daoge-ai/codex-quota-float.git && bash codex-quota-float/install.sh
 ```
 
 安装脚本下载固定版本，检查 SHA-256、应用签名完整性与标识，安装到 `~/Applications/CodexQuotaFloat.app` 并启动。不覆盖已有应用；仅安装不启动可用 `bash install.sh --no-open`。安装不会修改 Codex、自动打开动态翻译或添加启动项。
